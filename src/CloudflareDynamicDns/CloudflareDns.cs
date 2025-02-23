@@ -39,7 +39,7 @@ namespace CloudflareDynamicDns
             }
 
             var selectedDnsRecord = dnsRecordsResponse.Result.Find(x =>
-                x.Name == _config.Domain && x.Type == "A" && x.ZoneId == _config.ZoneId);
+                x.Name == _config.RecordName && x.Type == "A" && x.ZoneId == _config.ZoneId);
 
             if (selectedDnsRecord == null)
             {
