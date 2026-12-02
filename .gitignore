@@ -398,3 +398,9 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+
+# Local config with secrets (use config.example.json as a template)
+config.json
+
+# Docker secret file used by compose.yaml
+cloudflare_api_token.txt

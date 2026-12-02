@@ -1,0 +1,5 @@
+{
+  "apiToken": "your-api-token",
+  "zoneId": "your-zone-id",
+  "recordName": "home.example.com"
+}
