@@ -1,0 +1,19 @@
+# Secrets
+**/config.json
+
+# Build output and IDE state
+**/bin/
+**/obj/
+**/.vs/
+**/*.user
+
+# Repo metadata
+.git/
+.gitignore
+.dockerignore
+**/Dockerfile*
+README.md
+LICENSE
+
+# Docker secret file used by compose.yaml
+cloudflare_api_token.txt

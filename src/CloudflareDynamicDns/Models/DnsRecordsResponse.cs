@@ -2,28 +2,34 @@
 
 namespace CloudflareDynamicDns.Models
 {
-    internal class DnsRecordsResponse
+    internal class CloudflareResponse<T>
     {
-        public List<DnsResults> Result { get; set; } = [];
+        public T? Result { get; set; }
         public bool Success { get; set; }
+        public List<Message> Errors { get; set; } = [];
+
+        public string ErrorText =>
+            Errors.Count == 0 ? "no error details" : string.Join("; ", Errors.Select(e => $"{e.Code}: {e.MessageText}"));
     }
+
+    internal class DnsRecordsResponse : CloudflareResponse<List<DnsResults>>;
 
     internal class DnsResults
     {
         public required string Id { get; set; }
         [JsonPropertyName("zone_id")]
-        public required string ZoneId { get; set; }
+        public string? ZoneId { get; set; }
         [JsonPropertyName("zone_name")]
-        public required string ZoneName { get; set; }
+        public string? ZoneName { get; set; }
         public required string Name { get; set; }
         public required string Type { get; set; }
-        public string Content { get; set; }
+        public string? Content { get; set; }
         public bool Proxiable { get; set; }
         public bool Proxied { get; set; }
-        public string Comment { get; set; }
+        public string? Comment { get; set; }
         [JsonPropertyName("created_on")]
-        public string CreatedOn { get; set; }
+        public string? CreatedOn { get; set; }
         [JsonPropertyName("modified_on")]
-        public string ModifiedOn { get; set; }
+        public string? ModifiedOn { get; set; }
     }
 }

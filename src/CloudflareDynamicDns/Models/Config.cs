@@ -1,10 +1,13 @@
-﻿namespace CloudflareDynamicDns.Models
+﻿using System.Text.Json.Serialization;
+
+namespace CloudflareDynamicDns.Models
 {
     internal class Config
     {
-        public required string Email { get; set; }
-        public required string ApiToken { get; set; }
-        public required string ZoneId { get; set; }
-        public required string Domain { get; set; }
+        public string ApiToken { get; set; } = "";
+        public string ZoneId { get; set; } = "";
+        public string RecordName { get; set; } = "";
+        [JsonConverter(typeof(IntervalJsonConverter))]
+        public TimeSpan CheckInterval { get; set; } = TimeSpan.FromMinutes(5);
     }
 }
