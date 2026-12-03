@@ -28,13 +28,28 @@ Any of these can instead be read from a file by adding `_FILE` to the name, e.g.
 Settings can also come from a JSON file, either at `CONFIG_PATH` or `config.json` next to the app. Environment variables override the file. See [config.example.json](src/CloudflareDynamicDns/config.example.json).
 
 ## Running with Docker Compose
-1. Put your API token in `cloudflare_api_token.txt` next to `compose.yaml`. It is ignored by git and Docker.
-2. Set `ZONE_ID` and `RECORD_NAME` in [compose.yaml](compose.yaml).
-3. Start it:
+[compose.yaml](compose.yaml) reads its settings from variables, so nothing secret lives in the file.
+
+1. Create a `.env` file next to `compose.yaml` (it is ignored by git and Docker):
+   ```sh
+   API_TOKEN=your-token
+   ZONE_ID=your-zone-id
+   RECORD_NAME=home.example.com
+   CHECK_INTERVAL=5m
+   ```
+2. Start it:
    ```sh
    docker compose up -d --build
    docker compose logs -f
    ```
+
+## Running in Portainer
+1. **Stacks** → **Add stack**, and choose **Repository** as the build method.
+2. Repository URL: this repository's URL. Reference: `refs/heads/main`. Compose path: `compose.yaml`.
+3. Under **Environment variables**, add `API_TOKEN`, `ZONE_ID` and `RECORD_NAME` (and optionally `CHECK_INTERVAL`).
+4. Deploy the stack. Portainer clones the repository and builds the image on the Docker host.
+
+To pick up new commits, use **Pull and redeploy** on the stack, or turn on **GitOps updates** to have Portainer poll the repository.
 
 ## Running with Docker
 ```sh

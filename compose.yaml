@@ -2,15 +2,10 @@ services:
   cloudflare-dynamic-dns:
     build: .
     image: cloudflare-dynamic-dns
+    container_name: cloudflare-dynamic-dns
     restart: unless-stopped
     environment:
-      ZONE_ID: your-zone-id
-      RECORD_NAME: home.example.com
-      CHECK_INTERVAL: 5m
-      API_TOKEN_FILE: /run/secrets/cloudflare_api_token
-    secrets:
-      - cloudflare_api_token
-
-secrets:
-  cloudflare_api_token:
-    file: ./cloudflare_api_token.txt
+      API_TOKEN: ${API_TOKEN:?Set API_TOKEN}
+      ZONE_ID: ${ZONE_ID:?Set ZONE_ID}
+      RECORD_NAME: ${RECORD_NAME:?Set RECORD_NAME}
+      CHECK_INTERVAL: ${CHECK_INTERVAL:-5m}

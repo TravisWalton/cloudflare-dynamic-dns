@@ -15,5 +15,5 @@
 README.md
 LICENSE
 
-# Docker secret file used by compose.yaml
-cloudflare_api_token.txt
+# Docker Compose variables
+.env
