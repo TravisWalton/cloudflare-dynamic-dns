@@ -58,7 +58,7 @@ For example: `docker run --rm -e API_TOKEN=... -e ZONE_ID=... -e RECORD_NAME=...
 Configuration errors are reported at startup with exit code 1. In timer mode, a failed check is logged and retried on the next tick; the container keeps running. `docker stop` shuts it down cleanly.
 
 ## Running without Docker
-Requires the .NET 8 SDK.
+Requires the .NET 10 SDK.
 ```sh
 dotnet run --project src/CloudflareDynamicDns -- --once
 ```
